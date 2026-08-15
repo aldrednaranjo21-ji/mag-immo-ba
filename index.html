@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Romantic Blue Rose Invitation</title>
+  <!-- Google Fonts for cute aesthetic -->
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-color: #fffef2;
+      --grid-line: #ede4d3;
+      --primary-blue: #72b2e4;
+      --dark-blue: #3b82c6;
+      --soft-blue: #d2e9fa;
+      --border-dark: #222b35;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background-color: var(--bg-color);
+      background-image: 
+        linear-gradient(var(--grid-line) 1.5px, transparent 1.5px),
+        linear-gradient(90deg, var(--grid-line) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      font-family: 'Fredoka', sans-serif;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Top Blue Bunting Decoration */
+    .bunting-banner {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 45px;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        transparent,
+        transparent 15px,
+        var(--primary-blue) 15px,
+        var(--primary-blue) 30px
+      );
+      clip-path: polygon(
+        0 0, 100% 0, 100% 40%, 
+        90% 100%, 80% 40%, 70% 100%, 60% 40%, 
+        50% 100%, 40% 40%, 30% 100%, 20% 40%, 
+        10% 100%, 0 40%
+      );
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    /* Decorative Floating Blue Hearts */
+    .heart {
+      position: absolute;
+      color: var(--primary-blue);
+      font-size: 1.4rem;
+      pointer-events: none;
+      animation: floatHeart 3s ease-in-out infinite alternate;
+    }
+    .heart-1 { top: 18%; left: 8%; animation-delay: 0s; }
+    .heart-2 { top: 12%; left: 32%; animation-delay: 0.5s; }
+    .heart-3 { top: 25%; left: 47%; animation-delay: 1s; }
+    .heart-4 { top: 15%; right: 32%; animation-delay: 1.5s; }
+    .heart-5 { top: 46%; left: 43%; animation-delay: 0.8s; }
+    .heart-6 { bottom: 20%; left: 5%; animation-delay: 1.2s; }
+    .heart-7 { bottom: 75%; left: 23%; animation-delay: 0.9s; }
+    .heart-8 { bottom: 20%; right: 5%; animation-delay: 1.2s; }
+    .heart-9 { top: 20%; right: 20%; animation-delay: 1.2s; }
+
+
+
+
+    @keyframes floatHeart {
+      0% { transform: translateY(0) scale(1); }
+      100% { transform: translateY(-8px) scale(1.1); }
+    }
+
+    /* Main Container Layout */
+    .card-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 90%;
+      max-width: 780px;
+      padding: 30px 10px;
+      gap: 20px;
+      z-index: 2;
+    }
+
+    /* Left Section: Headings and Date */
+    .left-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .title {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.05;
+      margin-bottom: 18px;
+    }
+
+    .title .happy {
+      font-size: 3.8rem;
+      color: #ffffff;
+      -webkit-text-stroke: 3.5px var(--border-dark);
+      text-shadow: 4px 4px 0px var(--border-dark);
+    }
+
+    .title .birthday {
+      font-size: 3.8rem;
+      color: #79b8eb;
+      -webkit-text-stroke: 3.5px var(--border-dark);
+      text-shadow: 4px 4px 0px var(--border-dark);
+    }
+
+    /* Date Pill Badge */
+    .date-badge {
+      background-color: var(--primary-blue);
+      color: var(--border-dark);
+      border: 2.5px solid var(--border-dark);
+      padding: 5px 28px;
+      border-radius: 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      box-shadow: 2.5px 2.5px 0px var(--border-dark);
+      margin-bottom: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .date-badge .star {
+      color: #ffd166;
+      font-size: 0.9rem;
+    }
+
+    /* Action Buttons Area */
+    .action-group {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn {
+      border: 2.5px solid var(--border-dark);
+      padding: 8px 18px;
+      border-radius: 18px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2.5px 2.5px 0px var(--border-dark);
+      transition: transform 0.15s ease;
+    }
+
+    .btn-yes {
+      background-color: var(--soft-blue);
+      color: var(--border-dark);
+    }
+
+    .btn-yes:hover {
+      transform: scale(1.08);
+      background-color: #bce0fd;
+    }
+
+    .btn-no {
+      background-color: #fca5a5;
+      color: #7f1d1d;
+      position: relative;
+    }
+
+    /* Extra Spawned "No" Buttons */
+    .spawned-no {
+      position: fixed;
+      z-index: 50;
+      background-color: #fca5a5;
+      color: #7f1d1d;
+      padding: 8px 18px;
+      border-radius: 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border: 2px solid var(--border-dark);
+      box-shadow: 2.5px 2.5px 0px var(--border-dark);
+      cursor: pointer;
+      animation: popIn 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0); }
+      100% { transform: scale(1); }
+    }
+
+    /* Right Section: Avatar & Tag */
+    .right-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .avatar-circle {
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      border: 3.5px solid var(--border-dark);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      box-shadow: 4px 4px 0px rgba(0,0,0,0.06);
+    }
+
+    /* Cute Panda SVG with Blue Rose */
+    .panda-svg {
+      width: 82%;
+      height: 82%;
+    }
+
+    /* "Dear You" Tag */
+    .dear-tag {
+      background-color: var(--primary-blue);
+      color: var(--border-dark);
+      border: 2.5px solid var(--border-dark);
+      padding: 4px 38px;
+      border-radius: 20px;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.15rem;
+      box-shadow: 2.5px 2.5px 0px var(--border-dark);
+      margin-top: -16px;
+      z-index: 3;
+    }
+
+    /* Bottom Decorative Smiley Face */
+    .smiley-icon {
+      width: 44px;
+      height: 44px;
+      border: 2.5px solid var(--border-dark);
+      border-radius: 50%;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      margin-top: 10px;
+      z-index: 2;
+    }
+
+    /* Modal Pop-up Styling */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.35);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 100;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: white;
+      border: 3.5px solid var(--border-dark);
+      border-radius: 24px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 6px 6px 0px var(--border-dark);
+      max-width: 360px;
+      width: 85%;
+      transform: scale(0.8);
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-card h2 {
+      font-family: 'Pacifico', cursive;
+      color: var(--dark-blue);
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .modal-card p {
+      color: #4b5563;
+      font-size: 1rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .close-btn {
+      background-color: var(--primary-blue);
+      color: var(--border-dark);
+      border: 2.5px solid var(--border-dark);
+      padding: 8px 24px;
+      border-radius: 16px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 2px 2px 0px var(--border-dark);
+    }
+
+    @media (max-width: 620px) {
+      .card-container { flex-direction: column; }
+      .title .happy, .title .birthday { font-size: 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Blue Bunting Banner -->
+  <div class="bunting-banner"></div>
+
+  <!-- Decorative Floating Hearts -->
+  <div class="heart heart-1">💙</div>
+  <div class="heart heart-2">💙</div>
+  <div class="heart heart-3">💙</div>
+  <div class="heart heart-4">💙</div>
+  <div class="heart heart-5">💙</div>
+  <div class="heart heart-6">💙</div>
+  <div class="heart heart-7">💙</div>
+  <div class="heart heart-8">💙</div>
+  <div class="heart heart-9">💙</div>
+  <div class="heart heart-10">💙</div>
+  <div class="heart heart-11">💙</div>
+  <div class="heart heart-12">💙</div>
+  <div class="heart heart-13">💙</div>
+
+
+  <div class="card-container">
+    <!-- Left Section -->
+    <div class="left-section">
+      <div class="title">
+        <span class="happy">Mag Immo Ba</span>
+        <span class="birthday">Kami Ngayon Season</span>
+      </div>
+      
+      <div class="date-badge">
+        <span class="star">★</span> Sep 15 <span class="star">★</span>
+      </div>
+
+      <div class="action-group">
+        <button class="btn btn-yes" id="yesBtn"> Yes 💙</button>
+        <button class="btn btn-no" id="mainNoBtn">No 😢</button>
+      </div>
+    </div>
+
+    <!-- Right Section: Cute Panda with Blue Rose -->
+    <div class="right-section">
+      <div class="avatar-circle">
+        <img src="https://api.iconify.design/fluent-emoji:panda.svg" alt="Cute Panda" style="width: 500px;">
+      </div>
+      <div class="dear-tag">Pan Pan</div>
+    </div>
+  </div>
+
+  
+  
+
+  <!-- Romantic Pop-up Modal -->
+  <div class="modal-overlay" id="messageModal">
+    <div class="modal-card">
+      <h2>Yun ohh Paldo! 💙</h2>
+      <p>NICE ONE PALDO VERY GOOD DAHIL PINILI MO ANG TAMAMG SA SAGOT</p>
+      <button class="close-btn" id="closeBtn">Close 💙</button>
+    </div>
+  </div>
+
+  <script>
+    const mainNoBtn = document.getElementById('mainNoBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const modal = document.getElementById('messageModal');
+
+    const noTexts = [
+      "No 😢", 
+      "Are you sure?", 
+      "Think again! 🥺", 
+      "Wrong button! 😜", 
+      "Try again! 💙", 
+      "Nope! 🙈", 
+      "Really? 💔"
+    ];
+
+    // Function to spawn extra floating 'No' buttons when clicked
+    function createExtraNoBtn() {
+      const newBtn = document.createElement('button');
+      newBtn.classList.add('spawned-no');
+      
+      const randomText = noTexts[Math.floor(Math.random() * noTexts.length)];
+      newBtn.innerText = randomText;
+
+      const padding = 70;
+      const randomX = Math.random() * (window.innerWidth - padding * 2) + padding;
+      const randomY = Math.random() * (window.innerHeight - padding * 2) + padding;
+
+      newBtn.style.left = `${randomX}px`;
+      newBtn.style.top = `${randomY}px`;
+
+      newBtn.addEventListener('click', () => {
+        createExtraNoBtn();
+      });
+
+      document.body.appendChild(newBtn);
+    }
+
+    mainNoBtn.addEventListener('click', createExtraNoBtn);
+
+    // Show Romantic Message on 'Show Your Love' click
+    yesBtn.addEventListener('click', () => {
+      document.querySelectorAll('.spawned-no').forEach(btn => btn.remove());
+      modal.classList.add('active');
+    });
+
+    closeBtn.addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) {
+        modal.classList.remove('active');
+      }
+    });
+  </script>
+
+</body>
+</html>
